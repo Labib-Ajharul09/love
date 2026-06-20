@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #ffd1dc, #e0bbe4, #cbaacb);
+            background-size: 300% 300%;
+            animation: gradientBG 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            padding: 20px;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            max-width: 420px;
+            animation: fadeIn 0.8s ease-in-out;
+            position: relative;
+            z-index: 10;
+        }
+        section.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .video-card {
+            width: 100%;
+            max-width: 320px;
+            background: rgba(255, 255, 255, 0.45);
+            padding: 12px;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            margin-bottom: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+        video {
+            width: 100%;
+            border-radius: 20px;
+            display: block;
+            pointer-events: none; /* Hide controls and prevent interaction */
+            background-color: transparent;
+        }
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            color: #fff;
+            font-size: 2.2rem;
+            line-height: 1.4;
+            margin-bottom: 35px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+            padding: 0 10px;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            position: relative;
+            min-height: 60px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            background: #fff;
+            position: relative;
+            z-index: 20;
+        }
+        button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 182, 193, 0.4);
+        }
+        button:active {
+            transform: translateY(2px) scale(0.95);
+        }
+        .btn-yes {
+            color: #ff4757;
+            background: #fff0f3;
+            border: 2px solid #ffdde1;
+        }
+        .btn-no {
+            color: #747d8c;
+            background: #f1f2f6;
+            border: 2px solid #dfe4ea;
+        }
+        
+        .heart {
+            position: fixed;
+            bottom: -10vh;
+            font-size: 2.5rem;
+            animation: floatUp linear forwards;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-120vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 400px) {
+            h1 { font-size: 1.8rem; margin-bottom: 25px; }
+            button { padding: 12px 25px; font-size: 1.1rem; }
+            .video-card { max-width: 280px; padding: 10px; }
+            .buttons { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Page 1 -->
+    <section id="page1" class="active">
+        <div class="video-card">
+            <video autoplay muted loop playsinline>
+                <source src="1.mp4" type="video/mp4">
+            </video>
+        </div>
+        <h1>I love you. Would you love me? 🙃🙃🙃🙃</h1>
+        <div class="buttons">
+            <button class="btn-yes" onclick="goToPage('page4')">Yes 💖</button>
+            <button class="btn-no" onclick="goToPage('page2')">No 😶</button>
+        </div>
+    </section>
+
+    <!-- Page 2 -->
+    <section id="page2">
+        <div class="video-card">
+            <video autoplay muted loop playsinline>
+                <source src="2.mp4" type="video/mp4">
+            </video>
+        </div>
+        <h1>Please arak ber babo. 🥺🥺🥺🥺🥺</h1>
+        <div class="buttons">
+            <button class="btn-yes" onclick="goToPage('page4')">Yes 💖</button>
+            <button class="btn-no" onclick="goToPage('page3')">No 😶</button>
+        </div>
+    </section>
+
+    <!-- Page 3 -->
+    <section id="page3">
+        <div class="video-card">
+            <video autoplay muted loop playsinline>
+                <source src="3.mp4" type="video/mp4">
+            </video>
+        </div>
+        <h1>Please accept koro 😭😭😭😭</h1>
+        <div class="buttons" id="btn-container-3">
+            <button class="btn-yes" onclick="goToPage('page4')">Yes 💖</button>
+            <button class="btn-no" id="runaway-btn">No 😶</button>
+        </div>
+    </section>
+
+    <!-- Page 4 -->
+    <section id="page4">
+        <div class="video-card">
+            <video autoplay muted loop playsinline>
+                <source src="4.mp4" type="video/mp4">
+            </video>
+        </div>
+        <h1>I know you love me 🥰🥰🥰🥰.<br>Send me a message 😍😍😍😍</h1>
+    </section>
+
+    <script>
+        let heartInterval;
+
+        function goToPage(pageId) {
+            document.querySelectorAll('section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            if (pageId === 'page4') {
+                startHearts();
+            } else {
+                stopHearts();
+            }
+        }
+
+        // Runaway button logic for Page 3
+        const runawayBtn = document.getElementById('runaway-btn');
+
+        const moveBtn = (e) => {
+            e.preventDefault();
+            
+            runawayBtn.style.position = 'fixed';
+            
+            const btnWidth = runawayBtn.offsetWidth;
+            const btnHeight = runawayBtn.offsetHeight;
+            
+            // Safe boundaries to prevent button from going off-screen
+            const maxX = window.innerWidth - btnWidth - 20;
+            const maxY = window.innerHeight - btnHeight - 20;
+            
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+            
+            runawayBtn.style.transition = 'left 0.3s ease, top 0.3s ease';
+            runawayBtn.style.left = randomX + 'px';
+            runawayBtn.style.top = randomY + 'px';
+        };
+
+        // Events that trigger the runaway behavior
+        runawayBtn.addEventListener('mouseover', moveBtn);
+        runawayBtn.addEventListener('touchstart', moveBtn, {passive: false});
+        runawayBtn.addEventListener('click', moveBtn); // Just in case!
+
+        // Floating Hearts logic for Page 4
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const hearts = ['❤️', '💖', '💕', '💓', '💗', '💘', '💝'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // Randomize size and animation duration
+            const duration = Math.random() * 3 + 4; // 4s to 7s
+            heart.style.animationDuration = duration + 's';
+            
+            // Random horizontal drift
+            const drift = (Math.random() - 0.5) * 100;
+            heart.style.transform = `translateX(${drift}px)`;
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        function startHearts() {
+            if (!heartInterval) {
+                // Initial burst
+                for(let i=0; i<5; i++) {
+                    setTimeout(createHeart, i * 100);
+                }
+                heartInterval = setInterval(createHeart, 400);
+            }
+        }
+
+        function stopHearts() {
+            if (heartInterval) {
+                clearInterval(heartInterval);
+                heartInterval = null;
+            }
+            document.querySelectorAll('.heart').forEach(h => h.remove());
+        }
+
+        // Restart video when section becomes active to ensure playback
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.target.classList.contains('active')) {
+                    const video = mutation.target.querySelector('video');
+                    if (video) {
+                        video.currentTime = 0;
+                        video.play().catch(err => console.log('Autoplay blocked:', err));
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('section').forEach(sec => {
+            observer.observe(sec, { attributes: true, attributeFilter: ['class'] });
+        });
+    </script>
+</body>
+</html>
